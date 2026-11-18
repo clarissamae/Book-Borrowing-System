@@ -1,0 +1,11 @@
+import bcrypt
+
+password = b"secret123"
+hashed = bcrypt.hashpw(password, bcrypt.gensalt())
+print("Hashed password:", hashed)
+
+# Check password
+if bcrypt.checkpw(password, hashed):
+    print("Password match!")
+else:
+    print("Wrong password.")
